@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cym8t4oalv7vi"]
+
+[sub_resource type="GDScript" id="GDScript_slkgs"]
+script/source = "extends Node2D
+
+const START_ROOM = preload(\"uid://b5ti6wepfhoak\")
+
+
+const ROOM_2 = preload(\"uid://dj4eg62mn7vqr\")
+const ROOM_3 = preload(\"uid://dxy15p4k1y5wp\")
+const ROOM_4 = preload(\"uid://buc0kvp80e67a\")
+const ROOM_5 = preload(\"uid://beufa11axherm\")
+const ROOM_6 = preload(\"uid://whn3j17hgca5\")
+const ROOM_7 = preload(\"uid://cq2hup5aayc3u\")
+const ROOM_8 = preload(\"uid://e6b0onmb7egl\")
+const ROOM_9 = preload(\"uid://cmoxjpyc3vye2\")
+const ROOM_10 = preload(\"uid://dxlg856skf85w\")
+const ROOM_11 = preload(\"uid://cj2pgya8n26k8\")
+const ROOM_1 = preload(\"uid://d34413w02pg5q\")
+const END_ROOM = preload(\"uid://c23a36pdwsicc\")
+
+var rooms = [ROOM_1,ROOM_2,ROOM_3,ROOM_4,ROOM_5,ROOM_6,ROOM_7,ROOM_8,ROOM_9,ROOM_10,ROOM_11]
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	G.Player.global_position = $Player_maker.global_position
+	G.Player.hp = G.Player.max_hp
+	G.Player.un_stun()
+	#spawn start room
+	var next_room = START_ROOM.instantiate()
+	add_child(next_room)
+	var spec_rooms = rooms
+	for i in range(G.ascention_prime):
+		next_room = spec_rooms.pick_random()
+		spec_rooms.erase(next_room)
+		next_room = next_room.instantiate()
+		add_child(next_room)
+		next_room.position.x += G.SCREEN_SIZE * i + G.SCREEN_SIZE
+	next_room = END_ROOM.instantiate()
+	add_child(next_room)
+	next_room.position.x += G.SCREEN_SIZE * (G.ascention_prime) + G.SCREEN_SIZE
+	#spawn end room
+		#RNG ROOMS
+"
+
+[sub_resource type="GDScript" id="GDScript_ilebp"]
+script/source = "extends Camera2D
+
+var transit = .7
+
+var tween
+var in_action = false
+func _process(delta: float) -> void:
+	if tween:
+		if not tween.is_running() and in_action:
+			get_tree().paused = false
+			in_action = false
+
+func _on_cam_scroll_area_entered(area: Area2D) -> void: #R
+	move(1)
+
+func _on_cam_scroll_l_area_entered(area: Area2D) -> void:
+	move(-1)
+
+func move(dih):
+	tween = create_tween()
+	tween.tween_property(self, \"position\", Vector2(position.x + 1452*dih,position.y), transit).set_trans(Tween.TRANS_QUINT)
+	get_tree().paused = true
+	in_action = true
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xa11k"]
+size = Vector2(50, 242)
+
+[node name="Dungeon" type="Node2D" unique_id=1845898619]
+script = SubResource("GDScript_slkgs")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1905561470]
+process_mode = 2
+position = Vector2(786, 907)
+script = SubResource("GDScript_ilebp")
+
+[node name="Cam_scroll_R" type="Area2D" parent="Camera2D" unique_id=862545228]
+collision_layer = 0
+collision_mask = 1024
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/Cam_scroll_R" unique_id=793566355]
+position = Vector2(885, 2)
+shape = SubResource("RectangleShape2D_xa11k")
+
+[node name="Cam_scroll_L" type="Area2D" parent="Camera2D" unique_id=1538435624]
+collision_layer = 0
+collision_mask = 1024
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Camera2D/Cam_scroll_L" unique_id=1916585585]
+position = Vector2(-898, 2)
+shape = SubResource("RectangleShape2D_xa11k")
+
+[node name="Player_maker" type="Marker2D" parent="." unique_id=569772945]
+position = Vector2(427, 902)
+
+[connection signal="area_entered" from="Camera2D/Cam_scroll_R" to="Camera2D" method="_on_cam_scroll_area_entered"]
+[connection signal="area_entered" from="Camera2D/Cam_scroll_L" to="Camera2D" method="_on_cam_scroll_l_area_entered"]

@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dwwt6bmm5yc3u"]
+
+[ext_resource type="Texture2D" uid="uid://cxt5e683yvwex" path="res://Assets/Shop.png" id="1_lit6y"]
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="2_jyvm3"]
+[ext_resource type="Texture2D" uid="uid://covigkpo3og8s" path="res://Assets/Slime.png" id="3_j1hyd"]
+[ext_resource type="Texture2D" uid="uid://ck8tmiqx62bp3" path="res://Assets/Sprinter.png" id="4_ybq3x"]
+[ext_resource type="Texture2D" uid="uid://co6ae2qula8ym" path="res://Assets/Sprites.png" id="5_wsnd0"]
+
+[sub_resource type="GDScript" id="GDScript_b0m1x"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$Button.grab_focus.call_deferred()
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"refocus\"):
+		$\"Button\".grab_focus.call_deferred()
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Scenen/titlescreen.tscn\")
+"
+
+[node name="How_to" type="Control" unique_id=1138225397]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_b0m1x")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=966291709]
+modulate = Color(0.37036446, 0.3703645, 0.37036446, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_lit6y")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=544582260]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 95.0
+offset_right = 1358.0
+offset_bottom = 1820.0
+theme_override_font_sizes/font_size = 42
+text = "Move using WASD or Joystick
+Doge with \"Space\" or A,B,X,Y
+
+Only RED things can damage you (EXAMPLES):
+
+
+At the start of a stage, buy weapons and upgrades with gold in the shop.
+You can trade max_HP for gold in the shop.
+
+After the shop, CRANK UP the CRANK LVL to the next highest prime number.
+By doing so, you will have to:
+1. Fight one more enemie per room.
+2. You have to beat the CHRANK LVL amount of rooms until the next shop. 
+(Ingame you can see your CRANK LVL in the middle of the UI)
+CHRANKING UP heals you to full
+
+When you beat all 11 rooms in a row, you win and your score is calculated by the amount of gold you end with.
+
+Best experience with controller.
+When the controller looses focus in a menu press the right action button (\"B\" on X-Box controller)."
+autowrap_mode = 2
+
+[node name="WizardPartic" type="Sprite2D" parent="." unique_id=1059444078]
+position = Vector2(304.5, 406.5)
+texture = ExtResource("2_jyvm3")
+
+[node name="Slime" type="Sprite2D" parent="." unique_id=1554058237]
+position = Vector2(467.5, 406.5)
+scale = Vector2(11, 11)
+texture = ExtResource("3_j1hyd")
+hframes = 5
+vframes = 5
+
+[node name="Sprinter" type="Sprite2D" parent="." unique_id=494437745]
+position = Vector2(645.50006, 401.5)
+scale = Vector2(11, 11)
+texture = ExtResource("4_ybq3x")
+hframes = 5
+vframes = 5
+frame = 2
+
+[node name="Sprites" type="Sprite2D" parent="." unique_id=19220868]
+position = Vector2(816.50006, 400.5)
+scale = Vector2(11, 11)
+texture = ExtResource("5_wsnd0")
+hframes = 5
+vframes = 5
+
+[node name="Label2" type="Label" parent="." unique_id=1638817870]
+layout_mode = 0
+offset_left = 1879.0
+offset_top = 1276.0
+offset_right = 1919.0
+offset_bottom = 1299.0
+
+[node name="Button" type="Button" parent="." unique_id=685705349]
+layout_mode = 0
+offset_left = 1122.0
+offset_top = 67.0
+offset_right = 1407.0
+offset_bottom = 165.0
+theme_override_font_sizes/font_size = 65
+text = "<- back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

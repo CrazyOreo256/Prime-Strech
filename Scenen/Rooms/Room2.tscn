@@ -1,0 +1,165 @@
+[gd_scene format=4 uid="uid://dj4eg62mn7vqr"]
+
+[ext_resource type="Texture2D" uid="uid://ns64dvqeoo85" path="res://Assets/Tileset demo.png" id="1_u0m64"]
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="2_5tilq"]
+[ext_resource type="Texture2D" uid="uid://hcu6o2wbdry7" path="res://Assets/UI.png" id="3_w1wut"]
+[ext_resource type="Script" uid="uid://d2bnddj7pbno2" path="res://Skripts/wave_manager.gd" id="4_5tilq"]
+[ext_resource type="PackedScene" uid="uid://caxv5g7uvmnkv" path="res://Scenen/Construct/spawn_maker.tscn" id="4_sbras"]
+
+[sub_resource type="GDScript" id="GDScript_ymci7"]
+script/source = "extends Node2D
+
+var state = 0
+
+
+func _on_player_enter_area_entered(area: Area2D) -> void:
+	if state == 0:
+		state = 1
+"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofo5h"]
+texture = ExtResource("1_u0m64")
+texture_region_size = Vector2i(11, 11)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+1:1/0 = 0
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -5.5, 5.5, -5.5, 5.5, 5.5, -5.5, 5.5)
+
+[sub_resource type="TileSet" id="TileSet_vvsrl"]
+tile_size = Vector2i(11, 11)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_ofo5h")
+
+[sub_resource type="GDScript" id="GDScript_51yyy"]
+script/source = "extends StaticBody2D
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	
+	if get_parent().state == 2 or get_parent().state == 0:
+		$CollisionShape2D.disabled = true
+		hide()
+	else:
+		$CollisionShape2D.disabled = false
+		show()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvsrl"]
+size = Vector2(121, 242)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xa11k"]
+size = Vector2(138, 479)
+
+[node name="RoomTest" type="Node2D" unique_id=1690897429]
+script = SubResource("GDScript_ymci7")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=2053775508]
+z_index = -10
+scale = Vector2(11, 11)
+tile_map_data = PackedByteArray("AAAAAAEAAAADAAMAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAAAAAoAAAACAAEAAAALAAcAAAABAAEAAAALAAgAAAABAAEAAAALAAoAAAACAAMAAAALAAkAAAABAAAAAAALAAEAAAABAAIAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAQAAAABAAEAAAALAAsAAAACAAMAAAAKAAsAAAACAAMAAAAJAAsAAAAEAAIAAAAIAAsAAAAAAAAAAAAHAAsAAAABAAEAAAAEAAsAAAABAAEAAAADAAsAAAABAAEAAAACAAsAAAABAAEAAAABAAsAAAABAAEAAAAAAAsAAAACAAEAAAAFAAsAAAABAAEAAAAGAAsAAAABAAEAAAABAAoAAAABAAEAAAACAAoAAAABAAEAAAADAAoAAAABAAEAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAABAAEAAAAHAAoAAAABAAEAAAAIAAoAAAABAAEAAAAJAAoAAAAAAAAAAAAKAAoAAAAEAAIAAAAKAAkAAAAAAAAAAAAKAAgAAAABAAEAAAAKAAcAAAABAAEAAAAKAAYAAAABAAEAAAAKAAUAAAABAAEAAAAKAAQAAAABAAEAAAAKAAMAAAABAAEAAAAKAAEAAAABAAIAAAAJAAEAAAABAAIAAAABAAEAAAABAAIAAAADAAMAAAACAAIAAAAEAAMAAAABAAEAAAAEAAQAAAABAAEAAAAFAAQAAAABAAEAAAAFAAUAAAABAAEAAAAGAAYAAAADAAAAAAAHAAcAAAADAAAAAAAHAAgAAAABAAEAAAAGAAgAAAABAAEAAAAFAAgAAAABAAEAAAAEAAcAAAABAAEAAAAEAAYAAAABAAEAAAAEAAUAAAABAAEAAAADAAUAAAABAAEAAAADAAQAAAABAAEAAAACAAMAAAADAAEAAAACAAQAAAACAAIAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAABAAQAAAABAAIAAAABAAMAAAACAAMAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAEAAAABAAcAAAABAAEAAAADAAYAAAABAAEAAAADAAcAAAABAAEAAAADAAgAAAABAAEAAAADAAkAAAABAAEAAAAEAAgAAAADAAAAAAAGAAkAAAABAAEAAAAHAAkAAAABAAEAAAAIAAkAAAABAAEAAAAJAAkAAAABAAEAAAAFAAkAAAADAAAAAAAEAAkAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAAHAAYAAAABAAEAAAAHAAUAAAABAAEAAAAHAAQAAAABAAEAAAAGAAQAAAABAAEAAAAGAAMAAAABAAEAAAAFAAMAAAABAAEAAAACAAEAAAABAAIAAAADAAEAAAABAAIAAAAEAAEAAAABAAIAAAAFAAEAAAABAAIAAAAGAAEAAAABAAIAAAAHAAEAAAABAAIAAAAIAAEAAAABAAIAAAAJAAMAAAABAAEAAAAJAAQAAAABAAEAAAAJAAUAAAABAAEAAAAJAAYAAAABAAEAAAAJAAcAAAABAAEAAAAIAAcAAAABAAEAAAAIAAYAAAABAAEAAAAIAAUAAAABAAEAAAAHAAMAAAABAAEAAAAGAAUAAAABAAEAAAAIAAMAAAABAAEAAAAIAAQAAAABAAEAAAAIAAgAAAABAAEAAAAJAAgAAAABAAEAAAABAAIAAAACAAMAAAACAAIAAAACAAMAAAADAAIAAAADAAEAAAAEAAIAAAACAAIAAAAFAAIAAAABAAEAAAAGAAIAAAABAAEAAAAHAAIAAAABAAEAAAAIAAIAAAABAAEAAAAJAAIAAAABAAEAAAAKAAIAAAABAAEAAAALAAUAAAABAAEAAAALAAYAAAABAAEAAAALAAwAAAACAAMAAAAKAAwAAAACAAMAAAAJAAwAAAACAAMAAAAIAAwAAAAEAAIAAAAHAAwAAAABAAAAAAAGAAwAAAAAAAAAAAAFAAwAAAABAAEAAAAEAAwAAAABAAEAAAADAAwAAAABAAEAAAACAAwAAAABAAEAAAABAAwAAAABAAEAAAAAAAwAAAACAAEAAAAGAA0AAAABAAAAAAAAAA0AAAAEAAMAAAABAA0AAAABAAAAAAALAA0AAAABAAAAAAAKAA0AAAABAAAAAAAJAA0AAAABAAAAAAAIAA0AAAABAAAAAAAHAA0AAAABAAAAAAAFAA0AAAABAAAAAAAEAA0AAAABAAAAAAADAA0AAAABAAAAAAACAA0AAAABAAAAAAAAAAUAAAACAAEAAAAAAAYAAAABAAEAAAAAAAcAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_vvsrl")
+
+[node name="Door" type="StaticBody2D" parent="." unique_id=649831458]
+position = Vector2(0, 847)
+collision_mask = 0
+script = SubResource("GDScript_51yyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=66053224]
+position = Vector2(60.5, 0)
+shape = SubResource("RectangleShape2D_vvsrl")
+
+[node name="WizardPartic" type="Sprite2D" parent="Door" unique_id=581225629]
+position = Vector2(60.5, 0)
+scale = Vector2(2.1999998, 4.4000006)
+texture = ExtResource("2_5tilq")
+
+[node name="Door2" type="StaticBody2D" parent="." unique_id=1570774635]
+position = Vector2(1452, 847)
+collision_mask = 0
+script = SubResource("GDScript_51yyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door2" unique_id=748218128]
+position = Vector2(60.5, 0)
+shape = SubResource("RectangleShape2D_vvsrl")
+
+[node name="WizardPartic" type="Sprite2D" parent="Door2" unique_id=1563003002]
+position = Vector2(60.5, 0)
+scale = Vector2(2.1999998, 4.4000006)
+texture = ExtResource("2_5tilq")
+
+[node name="Ui" type="Sprite2D" parent="." unique_id=1614966349]
+visible = false
+position = Vector2(56.999996, -10.999999)
+scale = Vector2(11, 11)
+texture = ExtResource("3_w1wut")
+centered = false
+
+[node name="Player enter" type="Area2D" parent="." unique_id=846447399]
+collision_layer = 0
+collision_mask = 1024
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player enter" unique_id=906847712]
+position = Vector2(239, 859)
+shape = SubResource("RectangleShape2D_xa11k")
+
+[node name="Wave_manager" type="Node2D" parent="." unique_id=1500329356]
+script = ExtResource("4_5tilq")
+
+[node name="Spawn_maker" parent="Wave_manager" unique_id=2065726777 instance=ExtResource("4_sbras")]
+position = Vector2(405, 1312)
+
+[node name="Spawn_maker2" parent="Wave_manager" unique_id=1509370856 instance=ExtResource("4_sbras")]
+position = Vector2(244, 1444)
+
+[node name="Spawn_maker3" parent="Wave_manager" unique_id=829315445 instance=ExtResource("4_sbras")]
+position = Vector2(439, 1475)
+
+[node name="Spawn_maker4" parent="Wave_manager" unique_id=726135016 instance=ExtResource("4_sbras")]
+position = Vector2(1183, 303)
+
+[node name="Spawn_maker5" parent="Wave_manager" unique_id=1123398521 instance=ExtResource("4_sbras")]
+position = Vector2(1305, 429)
+
+[node name="Spawns" type="Node2D" parent="Wave_manager" unique_id=1615406606]
+
+[node name="Timer" type="Timer" parent="Wave_manager" unique_id=1922713889]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="area_entered" from="Player enter" to="." method="_on_player_enter_area_entered"]
+[connection signal="timeout" from="Wave_manager/Timer" to="Wave_manager" method="_on_timer_timeout"]

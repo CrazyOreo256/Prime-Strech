@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://dtmkf3t7082rx"]
+
+[ext_resource type="Texture2D" uid="uid://bqc5ob53tj5fe" path="res://Assets/Sword Demo.png" id="2_5ep7t"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Node2D
+
+var lvl = 0
+
+const AIR_STRIKE = preload(\"uid://b5ucomspu31i0\")
+
+
+@onready var sword_demo: Sprite2D = $SwordDemo
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+@onready var hurtbox: Area2D = $Hurtbox
+
+@export var checking = false
+
+var enemies_hit = 0
+
+func _ready() -> void:
+	G.sword = self
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if G.CTP:
+		look_at(G.CTP.global_position)
+
+	if checking:
+		for i in hurtbox.get_overlapping_bodies():
+			enemies_hit += 1
+			if lvl > 0:
+				i.knockback(40000,(i.global_position - global_position).normalized(),0.7)
+			i.dmg(1)
+		checking = false
+
+
+func _on_timer_timeout() -> void:
+	if G.CTP and get_parent().state != get_parent().STATES.stuned:
+		animation_player.play(\"Attack\")
+		if lvl == 2:
+			var new = AIR_STRIKE.instantiate()
+			add_child(new)
+			new.global_position = global_position
+			new.direc = (G.CTP.global_position - global_position).normalized()
+"
+
+[sub_resource type="Animation" id="Animation_2euww"]
+resource_name = "Attack"
+length = 0.26666668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwordDemo:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordDemo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.18, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(12.000008, -21.999996), Vector2(40.905, -69.175), Vector2(143.75, 10.405), Vector2(51.555, 72.34)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordDemo:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 3]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:checking")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.17291062, 0.24182197),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_4k5fy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwordDemo:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwordDemo:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(12.000008, -21.999996)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwordDemo:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:checking")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yica8"]
+_data = {
+&"Attack": SubResource("Animation_2euww"),
+&"RESET": SubResource("Animation_4k5fy")
+}
+
+[node name="Sword" type="Node2D" unique_id=1269124688]
+script = SubResource("GDScript_xa11k")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1322095298]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Hurtbox" unique_id=575700576]
+position = Vector2(-1, -6)
+polygon = PackedVector2Array(9, -103, 1, -1, 4, 123, 97, 128, 152, 88, 223, 18, 167, -65)
+
+[node name="SwordDemo" type="Sprite2D" parent="." unique_id=1302181266]
+position = Vector2(12.000008, -21.999996)
+scale = Vector2(11, 11)
+texture = ExtResource("2_5ep7t")
+hframes = 5
+vframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=42894660]
+libraries/ = SubResource("AnimationLibrary_yica8")
+
+[node name="Timer" type="Timer" parent="." unique_id=1157733055]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://caxv5g7uvmnkv"]
+
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="1_wf1y0"]
+[ext_resource type="AudioStream" uid="uid://nqqhq8ugom2j" path="res://Assets/Audio/synth (3).wav" id="2_bqbwi"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="3_e7x14"]
+
+[sub_resource type="GDScript" id="GDScript_smkew"]
+script/source = "extends Marker2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	get_parent().locations.append(self)
+
+func spawning():
+	$CPUParticles2D.emitting = true
+	$AudioStreamPlayer2D.play()
+"
+
+[node name="Spawn_maker" type="Marker2D" unique_id=2065726777]
+script = SubResource("GDScript_smkew")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1036370740]
+emitting = false
+amount = 11
+texture = ExtResource("1_wf1y0")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.4
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2112042586]
+stream = ExtResource("2_bqbwi")
+script = ExtResource("3_e7x14")

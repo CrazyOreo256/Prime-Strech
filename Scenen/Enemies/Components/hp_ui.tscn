@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ci6k6xqi0xnsw"]
+
+[sub_resource type="GDScript" id="GDScript_bytl8"]
+script/source = "extends Control
+
+@onready var progress_bar: ProgressBar = $ProgressBar
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	progress_bar.max_value = get_parent().max_hp
+	progress_bar.value = get_parent().hp
+"
+
+[node name="HP-UI" type="Control" unique_id=576424958]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = SubResource("GDScript_bytl8")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=811098202]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = -48.0
+offset_top = -88.0
+offset_right = 48.0
+offset_bottom = -61.0
+show_percentage = false

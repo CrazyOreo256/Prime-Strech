@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://2plblyoniyor"]
+
+[ext_resource type="Texture2D" uid="uid://cxt5e683yvwex" path="res://Assets/Shop.png" id="1_22ko8"]
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="2_8b63g"]
+[ext_resource type="Texture2D" uid="uid://c1vejv0tc3vq0" path="res://Assets/Bought.png" id="3_8b63g"]
+[ext_resource type="AudioStream" uid="uid://cb0h2f6uxvnsh" path="res://Assets/Audio/powerUp (1).wav" id="4_57mrq"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="5_8i44m"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Control
+
+
+@onready var option_1_visual: VBoxContainer = $\"Augment Select/Option_1\"
+
+@onready var option_2_visual: VBoxContainer = $\"Augment Select/Option_2\"
+
+@onready var option_3_visual: VBoxContainer = $\"Augment Select/Option_3\"
+
+@onready var options = [[option_1_visual],[option_2_visual],[option_3_visual]]
+@onready var caching: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"refocus\"):
+		$\"Augment Select/Option_1/OP_1\".grab_focus.call_deferred()
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	G.Player.position = Vector2(0,0)
+	$\"Augment Select/Option_1/OP_1\".grab_focus.call_deferred()
+	var aug_options = G.gen_augment_options()
+	for o in options:
+		if aug_options != []:
+			var ran = aug_options.pick_random()
+			aug_options.erase(ran)
+			o[0].get_child(0).texture = load(ran[0])
+			o[0].get_child(1).text = ran[1]
+			o.append(ran[2])
+			o.append(ran[0])
+
+func _on_sac_pressed() -> void:
+	if G.Player.max_hp > 1:
+		G.Player.max_hp_update(1)
+		G.coins += 11
+
+func _on_continue_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://Scenen/crank_it.tscn\")
+
+
+func _on_op_1_pressed() -> void:
+	if len(options[0]) >1:
+		if G.coins >= 11 and !$Bought_1.visible:
+			G.coins -= 11
+			G.augment_bought(options[0][1])
+			G.Player.new_icon(options[0][2])
+			$Bought_1.show()
+			caching.play()
+
+func _on_op_2_pressed() -> void:
+	if len(options[1]) > 1:
+		if G.coins >= 11 and !$Bought_2.visible:
+			G.coins -= 11
+			G.augment_bought(options[1][1])
+			G.Player.new_icon(options[1][2])
+			$Bought_2.show()
+			caching.play()
+
+func _on_op_3_pressed() -> void:
+	if len(options[2]) > 1:
+		if G.coins >= 11 and !$Bought_3.visible:
+			G.coins -= 11
+			G.augment_bought(options[2][1])
+			G.Player.new_icon(options[2][2])
+			$Bought_3.show()
+			caching.play()
+"
+
+[node name="Shop" type="Control" unique_id=1119034094]
+layout_mode = 3
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+offset_right = 50.819946
+offset_bottom = 46.463867
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_xa11k")
+
+[node name="Shop" type="Sprite2D" parent="." unique_id=1958319834]
+position = Vector2(-145.2, -145.2)
+scale = Vector2(11, 13.5204525)
+texture = ExtResource("1_22ko8")
+centered = false
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=59937471]
+layout_mode = 0
+offset_left = 49.800003
+offset_top = 269.5
+offset_right = 379.8
+offset_bottom = 900.5
+color = Color(0.15809798, 0.00019792568, 0.24906307, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1553286046]
+layout_mode = 0
+offset_left = 407.8
+offset_top = 267.5
+offset_right = 737.8
+offset_bottom = 898.5
+color = Color(0.15809798, 0.00019792568, 0.24906307, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=660937687]
+layout_mode = 0
+offset_left = 19.800003
+offset_top = 927.5
+offset_right = 564.8
+offset_bottom = 1063.5
+color = Color(0.5068547, 0, 0.13640875, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=1994290401]
+layout_mode = 0
+offset_left = 765.8
+offset_top = 927.5
+offset_right = 1136.8
+offset_bottom = 1063.5
+color = Color(0.7019608, 0.4117647, 0.14509805, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=2026396928]
+layout_mode = 0
+offset_left = 765.8
+offset_top = 271.5
+offset_right = 1095.8
+offset_bottom = 902.5
+color = Color(0.15809798, 0.00019792568, 0.24906307, 1)
+
+[node name="Sac" type="Button" parent="." unique_id=1481853331]
+layout_mode = 0
+offset_left = 47.800003
+offset_top = 948.50006
+offset_right = 513.8
+offset_bottom = 1044.5
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 60
+text = "1HP => 11 Coins"
+
+[node name="Continue" type="Button" parent="." unique_id=26484863]
+layout_mode = 0
+offset_left = 809.8
+offset_top = 948.5
+offset_right = 1076.8
+offset_bottom = 1044.5
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 60
+text = "Cranking"
+
+[node name="Augment Select" type="HBoxContainer" parent="." unique_id=2029632252]
+layout_mode = 0
+offset_left = 63.800003
+offset_top = 331.5
+offset_right = 1084.8
+offset_bottom = 874.5
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8.55
+theme_override_constants/separation = 60
+
+[node name="Option_1" type="VBoxContainer" parent="Augment Select" unique_id=390549494]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Augment Select/Option_1" unique_id=1475636988]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_8b63g")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Augment Select/Option_1" unique_id=1727909178]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Nothing more to buy"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OP_1" type="Button" parent="Augment Select/Option_1" unique_id=1597725697]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+theme_override_font_sizes/font_size = 60
+text = "11g"
+
+[node name="Option_2" type="VBoxContainer" parent="Augment Select" unique_id=237194114]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Augment Select/Option_2" unique_id=2067991606]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_8b63g")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Augment Select/Option_2" unique_id=670438958]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Nothing more to buy"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OP_2" type="Button" parent="Augment Select/Option_2" unique_id=945463183]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+theme_override_font_sizes/font_size = 60
+text = "11g"
+
+[node name="Option_3" type="VBoxContainer" parent="Augment Select" unique_id=912808608]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="Augment Select/Option_3" unique_id=728762031]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_8b63g")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Augment Select/Option_3" unique_id=532938895]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 40
+text = "Nothing more to buy"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="OP_3" type="Button" parent="Augment Select/Option_3" unique_id=445205790]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+theme_override_font_sizes/font_size = 60
+text = "11g"
+
+[node name="Bought_1" type="Sprite2D" parent="." unique_id=1059612896]
+visible = false
+position = Vector2(187.60002, 602.59247)
+scale = Vector2(7.19, 7.19)
+texture = ExtResource("3_8b63g")
+
+[node name="Bought_2" type="Sprite2D" parent="." unique_id=2083599756]
+visible = false
+position = Vector2(563.6, 604.5925)
+scale = Vector2(7.405, 7.405)
+texture = ExtResource("3_8b63g")
+
+[node name="Bought_3" type="Sprite2D" parent="." unique_id=717124084]
+visible = false
+position = Vector2(931.5999, 609.5925)
+scale = Vector2(7.405, 7.405)
+texture = ExtResource("3_8b63g")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=306203527]
+position = Vector2(-147.2, -182.5)
+stream = ExtResource("4_57mrq")
+script = ExtResource("5_8i44m")
+
+[connection signal="pressed" from="Sac" to="." method="_on_sac_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Augment Select/Option_1/OP_1" to="." method="_on_op_1_pressed"]
+[connection signal="pressed" from="Augment Select/Option_2/OP_2" to="." method="_on_op_2_pressed"]
+[connection signal="pressed" from="Augment Select/Option_3/OP_3" to="." method="_on_op_3_pressed"]

@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dpjl34btqoraw"]
+
+[ext_resource type="Texture2D" uid="uid://hcu6o2wbdry7" path="res://Assets/UI.png" id="1_cxnd4"]
+[ext_resource type="Texture2D" uid="uid://c2yhqxugj5o36" path="res://Assets/Augments/Sword_0.png" id="2_pxxgb"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Control
+
+var death_confirm = false
+
+@onready var dethscreen = preload(\"res://Scenen/deathscreen.tscn\")
+
+@onready var label: Label = $Label
+@onready var label_HP: Label = $ProgressBar/Label
+
+@onready var progress_bar: ProgressBar = $ProgressBar
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	progress_bar.value = G.Player.hp
+	progress_bar.max_value = G.Player.max_hp
+	label_HP.text = str(int(progress_bar.value)) +\"/\"+str(int(progress_bar.max_value))
+	label.text = str(G.coins)
+	$Ascention.text = str(G.ascention_prime)
+
+func died():
+	add_child(dethscreen.instantiate())
+"
+
+[node name="UI" type="Control" unique_id=1801590181]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 0.101
+offset_bottom = 2.347992
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_xa11k")
+
+[node name="Ui" type="Sprite2D" parent="." unique_id=1266168050]
+scale = Vector2(11, 11)
+texture = ExtResource("1_cxnd4")
+centered = false
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=689908980]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 0
+offset_left = 130.0
+offset_top = 20.0
+offset_right = 403.0
+offset_bottom = 90.0
+max_value = 10.0
+step = 1.0
+value = 10.0
+rounded = true
+show_percentage = false
+
+[node name="Label" type="Label" parent="ProgressBar" unique_id=1658759613]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "10/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=218157809]
+layout_mode = 0
+offset_left = 1253.0
+offset_top = 23.0
+offset_right = 1319.0
+offset_bottom = 106.0
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 60
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Ascention" type="Label" parent="." unique_id=446728722]
+layout_mode = 0
+offset_left = 717.0
+offset_top = 19.0
+offset_right = 757.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 60
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=510906192]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 1684.0
+offset_right = 1371.0
+offset_bottom = 1799.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=2138978065]
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("2_pxxgb")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1774427696]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=920225446]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=188697982]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer" unique_id=575592830]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect6" type="TextureRect" parent="HBoxContainer" unique_id=1377864895]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="HBoxContainer" unique_id=1710363799]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect8" type="TextureRect" parent="HBoxContainer" unique_id=1641151341]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect9" type="TextureRect" parent="HBoxContainer" unique_id=1078236439]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect10" type="TextureRect" parent="HBoxContainer" unique_id=1711848109]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5
+
+[node name="TextureRect11" type="TextureRect" parent="HBoxContainer" unique_id=492057252]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch_mode = 5

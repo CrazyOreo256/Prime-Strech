@@ -1,0 +1,349 @@
+[gd_scene format=3 uid="uid://86oekbw2fsvs"]
+
+[ext_resource type="Texture2D" uid="uid://cguioc7xsb6ge" path="res://Assets/Player Demo.png" id="1_eeprl"]
+[ext_resource type="Texture2D" uid="uid://co6ae2qula8ym" path="res://Assets/Sprites.png" id="2_ebk4q"]
+[ext_resource type="PackedScene" uid="uid://dpjl34btqoraw" path="res://Scenen/ingame_ui.tscn" id="3_bxejw"]
+[ext_resource type="PackedScene" uid="uid://dtmkf3t7082rx" path="res://Scenen/Weapons/sword.tscn" id="4_4v4r6"]
+[ext_resource type="AudioStream" uid="uid://cei76wngsmx23" path="res://Assets/Audio/hitHurt (3).wav" id="5_6gshc"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="6_uc0qd"]
+[ext_resource type="AudioStream" uid="uid://6vn5burvai3d" path="res://Assets/Audio/djartmusic-the-return-of-the-8-bit-era-301292.mp3" id="7_t6sly"]
+[ext_resource type="Script" uid="uid://0dujpsrmlqju" path="res://Scenen/musik.gd" id="8_t6sly"]
+[ext_resource type="AudioStream" uid="uid://wjtisd7pw6ae" path="res://Assets/Audio/dash.wav" id="9_6k0a7"]
+
+[sub_resource type="GDScript" id="GDScript_vvsrl"]
+script/source = "extends CharacterBody2D
+
+@onready var Hcollision: CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var Pcollision: CollisionShape2D = $CollisionShape2D
+@onready var Sprite: Sprite2D = $PlayerDemo
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+@export var hp = 10.0
+
+@export var max_hp = 10.0
+var alive = true
+
+var speed = 5*10**4
+var dash_speed = 1*10**5
+const JUMP_VELOCITY = -400.0
+
+enum STATES {idle,dashing,stuned}
+var state = STATES.idle
+var dashing_vec : Vector2
+
+var stun_lenght = 0
+
+var out_of_service = false
+
+var dash_timer = 0.0
+func _ready() -> void:
+	stun()
+	G.Player = self
+
+func hide_UI():
+	$UI_layer.hide()
+func show_UI():
+	$UI_layer.show()
+
+func _physics_process(delta: float) -> void:
+
+
+	if state == STATES.idle:
+		var direction = (Vector2(Input.get_axis(\"left\",\"right\"),Input.get_axis(\"up\",\"down\"))).normalized()
+		velocity = direction * speed * delta
+
+		Sprite.rotation = 0
+		if direction != Vector2(0,0):
+			if (velocity.x < 0):
+				Sprite.flip_h = true
+				Sprite.rotation = -PI/11
+			else:
+				Sprite.flip_h = false
+				Sprite.rotation = PI/11
+			$AnimationPlayer2.play(\"run\")
+			if Input.is_action_just_pressed(\"dash\"):
+				$Dash.play()
+				dashing_vec = direction
+				change_state(STATES.dashing)
+				dash_timer = 0.25
+		else:
+			$AnimationPlayer2.play(\"RESET\")
+
+	if state == STATES.dashing:
+		velocity = dashing_vec * dash_speed * delta
+		dash_timer -= delta
+		if dash_timer < 0.0:
+			change_state(STATES.idle)
+
+	move_and_slide()
+
+func stun():
+	change_state(STATES.stuned)
+
+func un_stun():
+	change_state(STATES.idle)
+
+func max_hp_update(amount):
+	animation_player.play(\"hurt\")
+	max_hp -= amount
+	hp = clamp(hp,0,max_hp)
+
+func dmg(amount):
+	if not state == STATES.stuned:
+		hp -= amount
+		animation_player.play(\"hurt\")
+		if hp <= 0 and alive:
+			alive = false
+			stun()
+			Sprite.frame = 0
+			$UI_layer/UI.died()
+
+func change_state(new_state):
+# exit
+	if state == STATES.dashing:
+		Hcollision.disabled = false
+		#Pcollision.disabled = false
+		set_collision_mask_value(3,true)
+		set_collision_layer_value(2,true)
+		Sprite.scale.y = 1*11
+
+# enter
+	if new_state == STATES.dashing:
+		Hcollision.disabled = true
+		#Pcollision.disabled = true
+		set_collision_mask_value(3,false)
+		set_collision_layer_value(2,false)
+		Sprite.scale.y = .6*11
+	if new_state == STATES.stuned:
+		velocity = Vector2(0,0)
+	state = new_state
+	
+func new_icon(path):
+	for pic in $UI_layer/UI/HBoxContainer.get_children():
+		if pic.texture == null:
+			pic.texture = load(path)
+			break
+func image_bar_reset():
+	var first = true
+	for pic in $UI_layer/UI/HBoxContainer.get_children():
+		if first:
+			first = false
+		else:
+			pic.texture = null
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xa11k"]
+radius = 56.0
+height = 134.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xa11k"]
+radius = 48.010414
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vvsrl"]
+radius = 58.0
+
+[sub_resource type="Animation" id="Animation_eeprl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerDemo:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Sprites:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hurt_audio:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ebk4q"]
+resource_name = "hurt"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerDemo:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Sprites:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.27058825), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hurt_audio:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bxejw"]
+_data = {
+&"RESET": SubResource("Animation_eeprl"),
+&"hurt": SubResource("Animation_ebk4q")
+}
+
+[sub_resource type="Animation" id="Animation_4v4r6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerDemo:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_dlalq"]
+resource_name = "run"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerDemo:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6gshc"]
+_data = {
+&"RESET": SubResource("Animation_4v4r6"),
+&"run": SubResource("Animation_dlalq")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=731931141]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+script = SubResource("GDScript_vvsrl")
+hp = 11.0
+max_hp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1291490104]
+shape = SubResource("CapsuleShape2D_xa11k")
+
+[node name="PlayerDemo" type="Sprite2D" parent="." unique_id=1775123137]
+position = Vector2(-1.5258789e-05, 3.0517578e-05)
+scale = Vector2(11, 11)
+texture = ExtResource("1_eeprl")
+hframes = 2
+vframes = 2
+frame = 1
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1845054003]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=2130196355]
+shape = SubResource("CircleShape2D_xa11k")
+
+[node name="PlayerFlag" type="Area2D" parent="." unique_id=1059141780]
+visible = false
+collision_layer = 1024
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerFlag" unique_id=184953511]
+shape = SubResource("CircleShape2D_vvsrl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1983671425]
+libraries/ = SubResource("AnimationLibrary_bxejw")
+
+[node name="UI_layer" type="CanvasLayer" parent="." unique_id=1557966310]
+layer = 2
+
+[node name="UI" parent="UI_layer" unique_id=1801590181 instance=ExtResource("3_bxejw")]
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=288512203]
+layer = 10
+
+[node name="Sprites" type="Sprite2D" parent="CanvasLayer" unique_id=1042165029]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(132, 165.45454)
+texture = ExtResource("2_ebk4q")
+centered = false
+hframes = 5
+vframes = 5
+frame = 2
+
+[node name="Sword" parent="." unique_id=1269124688 instance=ExtResource("4_4v4r6")]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=590242855]
+libraries/ = SubResource("AnimationLibrary_6gshc")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1275379572]
+current = true
+
+[node name="Hurt_audio" type="AudioStreamPlayer2D" parent="." unique_id=1022141940]
+stream = ExtResource("5_6gshc")
+volume_db = 3.5
+script = ExtResource("6_uc0qd")
+
+[node name="Musik" type="AudioStreamPlayer2D" parent="." unique_id=217278443]
+process_mode = 3
+stream = ExtResource("7_t6sly")
+volume_db = -20.0
+autoplay = true
+script = ExtResource("8_t6sly")
+
+[node name="Dash" type="AudioStreamPlayer2D" parent="." unique_id=1989074176]
+process_mode = 3
+stream = ExtResource("9_6k0a7")
+volume_db = -2.0
+script = ExtResource("6_uc0qd")
+
+[editable path="UI_layer/UI"]

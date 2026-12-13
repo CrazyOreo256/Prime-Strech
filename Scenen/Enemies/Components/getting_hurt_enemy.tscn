@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bk2q7qpoe78jy"]
+
+[ext_resource type="AudioStream" uid="uid://cobvvkys6p08o" path="res://Assets/Audio/hitHurt (4).wav" id="1_wrho7"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="2_62mkt"]
+
+[node name="Getting_hurt_enemy" type="AudioStreamPlayer2D" unique_id=859494858]
+stream = ExtResource("1_wrho7")
+script = ExtResource("2_62mkt")

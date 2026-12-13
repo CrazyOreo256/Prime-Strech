@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dwqevq3ibjags"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Node2D
+
+var lvl = 0
+
+@onready var burn = preload(\"res://Scenen/Sprite/burn_spot.tscn\")
+# Called when the node enters the scene tree for the first time.
+
+
+
+func _on_timer_timeout() -> void:
+	spawn()
+
+func spawn():
+	if not get_parent().state == get_parent().STATES.stuned:
+		var new = burn.instantiate()
+		add_child(new)
+		if lvl >= 2:
+			new.cycles = 2
+		new.global_position = global_position
+
+
+func _on_dash_timer_timeout() -> void:
+	if lvl >= 1 and get_parent().state == get_parent().STATES.dashing:
+		spawn()
+"
+
+[node name="dashing" type="Node2D" unique_id=271471200]
+script = SubResource("GDScript_xa11k")
+
+[node name="dash_Timer" type="Timer" parent="." unique_id=538434378]
+wait_time = 0.05
+autostart = true
+
+[node name="Timer" type="Timer" parent="." unique_id=1457900000]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="dash_Timer" to="." method="_on_dash_timer_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

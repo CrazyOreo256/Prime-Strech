@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://c1go7jdqedrtt"]
+
+[ext_resource type="Texture2D" uid="uid://co6ae2qula8ym" path="res://Assets/Sprites.png" id="1_i2b8b"]
+[ext_resource type="Texture2D" uid="uid://bmpk16n7nw4lg" path="res://Assets/bigCoin.png" id="2_80f67"]
+[ext_resource type="AudioStream" uid="uid://c1frfa3u2m6vn" path="res://Assets/Audio/pickupCoin.wav" id="3_hfscy"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="4_kt2at"]
+[ext_resource type="AudioStream" uid="uid://cns3jnuhkjvdy" path="res://Assets/Audio/explosion.wav" id="5_yuxo6"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Area2D
+var collectet = false
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+func pposition(p):
+	global_position = p
+
+func _on_area_entered(area: Area2D) -> void:
+	if not collectet:
+		collectet = true
+		G.coins += 1
+		$Sprites.hide()
+		if G.explo:
+			$Explo.play()
+			$CPUParticles2D.emitting = true
+			for i in $Explode.get_overlapping_bodies():
+				i.dmg(2.5)
+				i.knockback(40000,(i.global_position - global_position).normalized(),0.7)
+		audio.play()
+
+#func _process(delta: float) -> void:
+#	if collectet and $CPUParticles2D.emitting == false:
+#		queue_free()
+
+func _on_timer_timeout() -> void:
+	$AnimationPlayer.play(\"Bling\")
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	queue_free()
+
+
+func _on_audio_stream_player_2d_finished() -> void:
+	if collectet and $CPUParticles2D.emitting == false:
+		queue_free()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vvsrl"]
+radius = 43.0
+height = 126.0
+
+[sub_resource type="Animation" id="Animation_i2b8b"]
+resource_name = "Bling"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333337, 0.57000005, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_80f67"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hfscy"]
+_data = {
+&"Bling": SubResource("Animation_i2b8b"),
+&"RESET": SubResource("Animation_80f67")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xa11k"]
+radius = 220.0091
+
+[node name="Coin" type="Area2D" unique_id=1265325065]
+collision_layer = 0
+collision_mask = 1024
+script = SubResource("GDScript_xa11k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=175822041]
+shape = SubResource("CapsuleShape2D_vvsrl")
+
+[node name="Sprites" type="Sprite2D" parent="." unique_id=1905779023]
+scale = Vector2(11, 11)
+texture = ExtResource("1_i2b8b")
+hframes = 5
+vframes = 5
+frame = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856403515]
+libraries/ = SubResource("AnimationLibrary_hfscy")
+
+[node name="Timer" type="Timer" parent="." unique_id=1463841998]
+autostart = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1457635491]
+emitting = false
+amount = 30
+texture = ExtResource("2_80f67")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.6
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 688.12
+initial_velocity_max = 688.12
+
+[node name="Explode" type="Area2D" parent="." unique_id=1409175448]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explode" unique_id=272332541]
+shape = SubResource("CircleShape2D_xa11k")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=217732049]
+stream = ExtResource("3_hfscy")
+volume_db = -3.0
+script = ExtResource("4_kt2at")
+
+[node name="Explo" type="AudioStreamPlayer2D" parent="." unique_id=1943434603]
+stream = ExtResource("5_yuxo6")
+script = ExtResource("4_kt2at")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

@@ -1,0 +1,115 @@
+[gd_scene format=4 uid="uid://cmoxjpyc3vye2"]
+
+[ext_resource type="PackedScene" uid="uid://chejt5i0mmyup" path="res://Scenen/Construct/tile_map_layer.tscn" id="1_lvs2e"]
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="2_ignhd"]
+[ext_resource type="Texture2D" uid="uid://hcu6o2wbdry7" path="res://Assets/UI.png" id="3_yipfx"]
+[ext_resource type="Script" uid="uid://d2bnddj7pbno2" path="res://Skripts/wave_manager.gd" id="4_ignhd"]
+[ext_resource type="PackedScene" uid="uid://caxv5g7uvmnkv" path="res://Scenen/Construct/spawn_maker.tscn" id="4_qxn82"]
+
+[sub_resource type="GDScript" id="GDScript_ymci7"]
+script/source = "extends Node2D
+
+var state = 0
+
+
+func _on_player_enter_area_entered(area: Area2D) -> void:
+	if state == 0:
+		state = 1
+"
+
+[sub_resource type="GDScript" id="GDScript_51yyy"]
+script/source = "extends StaticBody2D
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	
+	if get_parent().state == 2 or get_parent().state == 0:
+		$CollisionShape2D.disabled = true
+		hide()
+	else:
+		$CollisionShape2D.disabled = false
+		show()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vvsrl"]
+size = Vector2(121, 242)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xa11k"]
+size = Vector2(138, 479)
+
+[node name="RoomTest" type="Node2D" unique_id=1690897429]
+script = SubResource("GDScript_ymci7")
+
+[node name="TileMapLayer" parent="." unique_id=1627320996 instance=ExtResource("1_lvs2e")]
+tile_map_data = PackedByteArray("AAAAAAEAAAADAAMAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAAAAAoAAAACAAEAAAALAAcAAAABAAEAAAALAAgAAAABAAEAAAALAAoAAAABAAEAAAALAAkAAAABAAEAAAALAAEAAAABAAIAAAALAAIAAAABAAEAAAALAAMAAAABAAEAAAALAAQAAAABAAEAAAALAAsAAAABAAEAAAAKAAsAAAABAAEAAAAJAAsAAAABAAEAAAAIAAsAAAABAAEAAAAHAAsAAAABAAEAAAAEAAsAAAABAAEAAAADAAsAAAABAAEAAAACAAsAAAABAAEAAAABAAsAAAABAAEAAAAAAAsAAAACAAEAAAAFAAsAAAABAAEAAAAGAAsAAAABAAEAAAABAAoAAAABAAEAAAACAAoAAAABAAEAAAADAAoAAAABAAEAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAADAAAAAAAHAAoAAAABAAEAAAAIAAoAAAABAAEAAAAJAAoAAAABAAEAAAAKAAoAAAABAAEAAAAKAAkAAAABAAEAAAAKAAgAAAABAAEAAAAKAAcAAAABAAEAAAAKAAYAAAABAAEAAAAKAAUAAAABAAEAAAAKAAQAAAABAAEAAAAKAAMAAAABAAEAAAAKAAEAAAABAAIAAAAJAAEAAAABAAIAAAABAAEAAAABAAIAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAEAAQAAAABAAEAAAAFAAQAAAABAAEAAAAFAAUAAAABAAEAAAAGAAYAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAAGAAgAAAABAAEAAAAFAAgAAAABAAEAAAAEAAcAAAABAAEAAAAEAAYAAAACAAIAAAAEAAUAAAACAAAAAAADAAUAAAAAAAAAAAADAAQAAAABAAEAAAACAAMAAAABAAEAAAACAAQAAAABAAEAAAACAAUAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAABAAQAAAABAAEAAAABAAMAAAABAAEAAAACAAYAAAABAAEAAAACAAcAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAEAAAABAAcAAAABAAEAAAADAAYAAAAAAAIAAAADAAcAAAABAAEAAAADAAgAAAABAAEAAAADAAkAAAABAAEAAAAEAAgAAAABAAEAAAAGAAkAAAABAAEAAAAHAAkAAAABAAEAAAAIAAkAAAADAAAAAAAJAAkAAAABAAEAAAAFAAkAAAABAAEAAAAEAAkAAAABAAEAAAAFAAYAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAAHAAYAAAABAAEAAAAHAAUAAAABAAEAAAAHAAQAAAABAAEAAAAGAAQAAAABAAEAAAAGAAMAAAABAAEAAAAFAAMAAAABAAEAAAACAAEAAAABAAIAAAADAAEAAAABAAIAAAAEAAEAAAABAAIAAAAFAAEAAAABAAIAAAAGAAEAAAABAAIAAAAHAAEAAAABAAIAAAAIAAEAAAABAAIAAAAJAAMAAAACAAIAAAAJAAQAAAABAAEAAAAJAAUAAAABAAEAAAAJAAYAAAABAAEAAAAJAAcAAAABAAEAAAAIAAcAAAABAAEAAAAIAAYAAAABAAEAAAAIAAUAAAABAAEAAAAHAAMAAAAAAAIAAAAGAAUAAAABAAEAAAAIAAMAAAABAAIAAAAIAAQAAAABAAEAAAAIAAgAAAABAAEAAAAJAAgAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAABAAEAAAADAAIAAAAAAAIAAAAEAAIAAAACAAIAAAAFAAIAAAABAAEAAAAGAAIAAAABAAEAAAAHAAIAAAAAAAMAAAAIAAIAAAACAAMAAAAJAAIAAAABAAMAAAAKAAIAAAABAAEAAAALAAUAAAABAAEAAAALAAYAAAABAAEAAAALAAwAAAABAAEAAAAKAAwAAAABAAEAAAAJAAwAAAABAAEAAAAIAAwAAAABAAEAAAAHAAwAAAABAAEAAAAGAAwAAAABAAEAAAAFAAwAAAABAAEAAAAEAAwAAAABAAEAAAADAAwAAAABAAEAAAACAAwAAAABAAEAAAABAAwAAAABAAEAAAAAAAwAAAACAAEAAAAGAA0AAAABAAAAAAAAAA0AAAAEAAMAAAABAA0AAAABAAAAAAALAA0AAAABAAAAAAAKAA0AAAABAAAAAAAJAA0AAAABAAAAAAAIAA0AAAABAAAAAAAHAA0AAAABAAAAAAAFAA0AAAABAAAAAAAEAA0AAAABAAAAAAADAA0AAAABAAAAAAACAA0AAAABAAAAAAAAAAUAAAACAAEAAAAAAAYAAAABAAEAAAAAAAcAAAABAAEAAAA=")
+
+[node name="Door" type="StaticBody2D" parent="." unique_id=649831458]
+position = Vector2(0, 847)
+collision_mask = 0
+script = SubResource("GDScript_51yyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=66053224]
+position = Vector2(60.5, 0)
+shape = SubResource("RectangleShape2D_vvsrl")
+
+[node name="WizardPartic" type="Sprite2D" parent="Door" unique_id=581225629]
+position = Vector2(60.5, 0)
+scale = Vector2(2.1999998, 4.4000006)
+texture = ExtResource("2_ignhd")
+
+[node name="Door2" type="StaticBody2D" parent="." unique_id=1570774635]
+position = Vector2(1452, 847)
+collision_mask = 0
+script = SubResource("GDScript_51yyy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door2" unique_id=748218128]
+position = Vector2(60.5, 0)
+shape = SubResource("RectangleShape2D_vvsrl")
+
+[node name="WizardPartic" type="Sprite2D" parent="Door2" unique_id=1563003002]
+position = Vector2(60.5, 0)
+scale = Vector2(2.1999998, 4.4000006)
+texture = ExtResource("2_ignhd")
+
+[node name="Ui" type="Sprite2D" parent="." unique_id=1614966349]
+visible = false
+position = Vector2(56.999996, -10.999999)
+scale = Vector2(11, 11)
+texture = ExtResource("3_yipfx")
+centered = false
+
+[node name="Player enter" type="Area2D" parent="." unique_id=846447399]
+collision_layer = 0
+collision_mask = 1024
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player enter" unique_id=906847712]
+position = Vector2(239, 859)
+shape = SubResource("RectangleShape2D_xa11k")
+
+[node name="Wave_manager" type="Node2D" parent="." unique_id=1500329356]
+script = ExtResource("4_ignhd")
+
+[node name="Spawn_maker" parent="Wave_manager" unique_id=2065726777 instance=ExtResource("4_qxn82")]
+position = Vector2(405, 1312)
+
+[node name="Spawn_maker2" parent="Wave_manager" unique_id=257281829 instance=ExtResource("4_qxn82")]
+position = Vector2(853, 1464)
+
+[node name="Spawn_maker3" parent="Wave_manager" unique_id=1492339386 instance=ExtResource("4_qxn82")]
+position = Vector2(1296, 1087)
+
+[node name="Spawn_maker4" parent="Wave_manager" unique_id=168495637 instance=ExtResource("4_qxn82")]
+position = Vector2(710, 1124)
+
+[node name="Spawn_maker5" parent="Wave_manager" unique_id=119677747 instance=ExtResource("4_qxn82")]
+position = Vector2(483, 474)
+
+[node name="Spawns" type="Node2D" parent="Wave_manager" unique_id=1615406606]
+
+[node name="Timer" type="Timer" parent="Wave_manager" unique_id=1922713889]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="area_entered" from="Player enter" to="." method="_on_player_enter_area_entered"]
+[connection signal="timeout" from="Wave_manager/Timer" to="Wave_manager" method="_on_timer_timeout"]

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cpunctuliwn82"]
+
+[node name="Hurtbox" type="Area2D" unique_id=2074614046]
+collision_layer = 0
+collision_mask = 2

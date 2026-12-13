@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cd651ennw445s"]
+
+[ext_resource type="Texture2D" uid="uid://co6ae2qula8ym" path="res://Assets/Sprites.png" id="1_lxp31"]
+
+[sub_resource type="GDScript" id="GDScript_xa11k"]
+script/source = "extends Area2D
+var cycles = 1
+
+func _on_timer_timeout() -> void:
+	$Sprites.scale *= .5
+	if cycles == 1:
+		$Sprites.hide()
+	$CPUParticles2D.emitting = true
+	for i in get_overlapping_bodies():
+		i.dmg(.3)
+	cycles -= 1
+	if cycles < 0:
+		queue_free()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa11k"]
+atlas = ExtResource("1_lxp31")
+region = Rect2(14, 1, 6, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xa11k"]
+radius = 92.0489
+
+[node name="BurnSpot" type="Area2D" unique_id=1840891429]
+top_level = true
+z_index = -1
+collision_layer = 0
+collision_mask = 4
+script = SubResource("GDScript_xa11k")
+
+[node name="Sprites" type="Sprite2D" parent="." unique_id=1109786457]
+position = Vector2(-4.7683716e-07, 0)
+scale = Vector2(11, 11)
+texture = ExtResource("1_lxp31")
+hframes = 5
+vframes = 5
+frame = 1
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1081001519]
+emitting = false
+amount = 665
+texture = SubResource("AtlasTexture_xa11k")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.48
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 222.0
+angular_velocity_min = -655.84
+angular_velocity_max = 720.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1984608289]
+shape = SubResource("CircleShape2D_xa11k")
+
+[node name="Timer" type="Timer" parent="." unique_id=210930495]
+process_callback = 0
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

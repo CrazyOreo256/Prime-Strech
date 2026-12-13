@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5ucomspu31i0"]
+
+[ext_resource type="Script" uid="uid://bkw781qwp57p2" path="res://Scenen/Sprite/air_strike.gd" id="1_v7xqt"]
+[ext_resource type="Texture2D" uid="uid://c2yhqxugj5o36" path="res://Assets/Augments/Sword_0.png" id="2_hmcc8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbdvo"]
+size = Vector2(144, 68)
+
+[node name="Air_strike" type="Area2D" unique_id=2074332246]
+top_level = true
+collision_layer = 0
+collision_mask = 5
+script = ExtResource("1_v7xqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=923850071]
+position = Vector2(-6, 3)
+shape = SubResource("RectangleShape2D_gbdvo")
+
+[node name="Sword0" type="Sprite2D" parent="." unique_id=10587927]
+position = Vector2(0, 1.1920929e-07)
+rotation = 0.90839124
+scale = Vector2(11, 11)
+texture = ExtResource("2_hmcc8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

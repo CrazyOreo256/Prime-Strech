@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://ban8jnk1sqboq"]
+
+[ext_resource type="Texture2D" uid="uid://cxt5e683yvwex" path="res://Assets/Shop.png" id="1_b0m1x"]
+
+[sub_resource type="GDScript" id="GDScript_b0m1x"]
+script/source = "extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	$VBoxContainer/Button.grab_focus.call_deferred()
+	G.Player.hide_UI()
+	
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"refocus\"):
+		$VBoxContainer/Button.grab_focus.call_deferred()
+
+
+func _on_button_pressed() -> void:
+	G.Player.show_UI()
+	G.full_reset()
+	get_tree().change_scene_to_file(\"res://Scenen/shop.tscn\")
+
+
+func _on_button_2_button_down() -> void:
+	get_tree().change_scene_to_file(\"res://Scenen/how_to.tscn\")
+"
+
+[node name="Titlescreen" type="Control" unique_id=452227831]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_b0m1x")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=223982186]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_b0m1x")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=398076248]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=476542646]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 121
+text = "PRIME STRETCH"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1145073617]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 100
+text = "Play"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=922770071]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 100
+text = "How to play ?"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="button_down" from="VBoxContainer/Button2" to="." method="_on_button_2_button_down"]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://wychuxd2o40s"]
+
+[sub_resource type="Animation" id="Animation_oejen"]
+resource_name = "Hurt"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.2831855]
+}
+
+[sub_resource type="Animation" id="Animation_fwd7e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k5ysq"]
+_data = {
+&"Hurt": SubResource("Animation_oejen"),
+&"RESET": SubResource("Animation_fwd7e")
+}
+
+[node name="Status_player" type="AnimationPlayer" unique_id=612676803]
+libraries/ = SubResource("AnimationLibrary_k5ysq")

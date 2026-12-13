@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://ckd2swxtbimxm"]
+
+[ext_resource type="Texture2D" uid="uid://bltlsybutyrym" path="res://Assets/Wizard.png" id="1_oejen"]
+[ext_resource type="PackedScene" uid="uid://ci6k6xqi0xnsw" path="res://Scenen/Enemies/Components/hp_ui.tscn" id="3_eqefo"]
+[ext_resource type="Texture2D" uid="uid://btup7ybkotc4e" path="res://Assets/Wizard partic.png" id="4_eqefo"]
+[ext_resource type="PackedScene" uid="uid://cpunctuliwn82" path="res://Scenen/Enemies/Components/hurtbox.tscn" id="5_7yla8"]
+[ext_resource type="AudioStream" uid="uid://o6rhllk07rmf" path="res://Assets/Audio/synth (1).wav" id="6_2fa00"]
+[ext_resource type="Script" uid="uid://c33piwt62s4v1" path="res://Skripts/G_audio.gd" id="7_kr2c7"]
+[ext_resource type="PackedScene" uid="uid://bk2q7qpoe78jy" path="res://Scenen/Enemies/Components/getting_hurt_enemy.tscn" id="7_lxy11"]
+
+[sub_resource type="GDScript" id="GDScript_eqefo"]
+script/source = "extends Enemy
+
+@export var hurting = false
+
+var speed = 2*10**4
+
+func _physics_process(delta: float) -> void:
+	if dead:
+		$AudioStreamPlayer2D.stop()
+	if not state == STATES.attacking:
+		$BOMB.emitting = false
+	hurting = $BOMB.emitting
+	if state == STATES.idle:
+		$AnimationPlayer.play(\"walk\")
+		#rng(get room.position, get room.position + (x+G.SCREEN_SIZE - 121*2))+121 teleport
+		velocity = Vector2(speed,0).rotated(get_angle_to(G.Player.global_position)) * delta
+		$Sprite.flip_h = (velocity.x < 0)
+
+	statuseffecte(delta)
+	move_and_slide()
+
+func _on_hurtbox_area_entered(area: Area2D) -> void:
+	if hurting and not dead:
+		area.get_parent().dmg(1)
+
+
+func _on_timer_timeout() -> void:
+	if state == STATES.idle:
+		state = STATES.attacking
+		$AnimationPlayer.play(\"attacking\")
+		velocity = Vector2(0,0)
+		$Timer.start(5)
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == \"attacking\" and not dead:
+		state = STATES.idle
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vvsrl"]
+radius = 57.0
+height = 114.0
+
+[sub_resource type="Animation" id="Animation_cmibh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BOMB:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_eqefo"]
+resource_name = "attacking"
+length = 2.8000000000000003
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BOMB:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.76666665),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_7yla8"]
+resource_name = "walk"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2fa00"]
+_data = {
+&"RESET": SubResource("Animation_cmibh"),
+&"attacking": SubResource("Animation_eqefo"),
+&"walk": SubResource("Animation_7yla8")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xa11k"]
+radius = 221.0362
+
+[sub_resource type="Animation" id="Animation_eikyl"]
+resource_name = "Hurt"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Getting_hurt_enemy:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_o26q3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Getting_hurt_enemy:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x5j33"]
+_data = {
+&"Hurt": SubResource("Animation_eikyl"),
+&"RESET": SubResource("Animation_o26q3")
+}
+
+[node name="Wizz" type="CharacterBody2D" unique_id=957042508]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+wall_min_slide_angle = 0.0
+script = SubResource("GDScript_eqefo")
+max_hp = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=260184015]
+position = Vector2(0, 10)
+shape = SubResource("CapsuleShape2D_vvsrl")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=405670517]
+scale = Vector2(11, 11)
+texture = ExtResource("1_oejen")
+hframes = 5
+vframes = 5
+frame = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=719613703]
+libraries/ = SubResource("AnimationLibrary_2fa00")
+
+[node name="HP-UI" parent="." unique_id=576424958 instance=ExtResource("3_eqefo")]
+offset_left = -1.0000011
+offset_top = 6.0
+offset_right = 39.0
+offset_bottom = 46.0
+
+[node name="BOMB" type="CPUParticles2D" parent="." unique_id=1403008711]
+position = Vector2(0, -50)
+emitting = false
+amount = 99
+texture = ExtResource("4_eqefo")
+lifetime = 0.4
+emission_shape = 1
+emission_sphere_radius = 11.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 555.0
+initial_velocity_max = 555.0
+
+[node name="Hurtbox" parent="." unique_id=2074614046 instance=ExtResource("5_7yla8")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1779079062]
+position = Vector2(-1, -50)
+shape = SubResource("CircleShape2D_xa11k")
+
+[node name="Timer" type="Timer" parent="." unique_id=1318490417]
+wait_time = 3.0
+autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=806498772]
+stream = ExtResource("6_2fa00")
+script = ExtResource("7_kr2c7")
+
+[node name="Status_player" type="AnimationPlayer" parent="." unique_id=1661205034]
+libraries/ = SubResource("AnimationLibrary_x5j33")
+
+[node name="Getting_hurt_enemy" parent="." unique_id=859494858 instance=ExtResource("7_lxy11")]
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Hurtbox"]
